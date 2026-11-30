@@ -81,7 +81,7 @@
       "https://www.youtube.com/results?search_query=" + encodeURIComponent(C.name || "안산상록교회");
 
     var videoHtml = latest && latest.youtube
-      ? '<div class="video-frame"><iframe src="https://www.youtube.com/embed/' + esc(latest.youtube) +
+      ? '<div class="video-frame"><iframe src="https://www.youtube.com/embed/' + esc(latest.youtube) + (latest.start ? '?start=' + parseInt(latest.start, 10) : '') +
         '" title="' + esc(latest.title) + '" allowfullscreen loading="lazy"></iframe></div>'
       : '<div class="video-frame"><div class="video-empty">🎥 최신 설교 영상은 준비 중입니다</div></div>';
 

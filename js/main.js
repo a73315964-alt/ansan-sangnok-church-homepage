@@ -143,7 +143,7 @@
         "<div><span class=\"tag-pill\">" + (s.series || "설교") + "</span><h4>" + s.title + "</h4>" +
         "<p>" + (s.scripture || "") + " · " + (s.preacher || "") + "</p></div>" +
         (s.youtube
-          ? '<a class="btn btn-outline" target="_blank" rel="noopener" href="https://youtu.be/' + s.youtube + '">영상 보기</a>'
+          ? '<a class="btn btn-outline" target="_blank" rel="noopener" href="https://youtu.be/' + s.youtube + (s.start ? '?t=' + parseInt(s.start, 10) : '') + '">영상 보기</a>'
           : "") +
         "</div>"
       );

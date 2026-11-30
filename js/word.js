@@ -47,7 +47,7 @@
     }
     var s = list[sermonIndex];
     var videoHtml = s.youtube
-      ? '<div class="video-frame"><iframe src="https://www.youtube.com/embed/' + esc(s.youtube) +
+      ? '<div class="video-frame"><iframe src="https://www.youtube.com/embed/' + esc(s.youtube) + (s.start ? '?start=' + parseInt(s.start, 10) : '') +
         '" title="' + esc(s.title) + ' 설교 영상" allowfullscreen loading="lazy"></iframe></div>'
       : '<div class="video-frame"><div class="video-empty">🎥 설교 영상은 준비 중입니다<br>(js/sermons.js 의 youtube 항목에 영상 ID를 넣으면 표시됩니다)</div></div>';
 
