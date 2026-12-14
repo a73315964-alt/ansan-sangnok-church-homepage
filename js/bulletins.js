@@ -7,6 +7,53 @@
    ============================================================ */
 window.BULLETINS = [
   {
+    date: "2026-12-13",
+    dateLabel: "2026. 12. 13",
+    motto: "야곱의 축복을 받는 해",
+
+    // 홈 화면 "최근 주보" 칸에 쓰입니다
+    title: "주일예배 주보",
+    scripture: "이사야 11:1-10",
+    preacher: "이재용 목사",
+
+    morning: {
+      name: "주일 낮 예배",
+      time: "오전 11시",
+      note: "10시 45분부터 경배와 찬양으로 · 찬양인도 중창단",
+      verse: "“하나님은 영이시니 영과 진리로 예배할지니라” (요 4:24)",
+      order: [
+        { part: "예배의 부름", detail: "지존하신 주님 이름 앞에", who: "인도자", stand: true },
+        { part: "감사와 자백의 기도", detail: "", who: "다 같이", stand: true },
+        { part: "신앙고백", detail: "사도신경", who: "다 같이", stand: true },
+        { part: "찬송", detail: "40장", who: "다 같이" },
+        { part: "대표기도", detail: "", who: "최미숙 권사" },
+        { part: "찬송", detail: "298장", who: "다 같이" },
+        { part: "성경봉독", detail: "이사야 11:1-10절", who: "다 같이" },
+        { part: "설교", detail: "그루터기의 침묵을 깨우는 숨결", who: "이재용 목사", highlight: true },
+        { part: "합심기도", detail: "", who: "다 같이" },
+        { part: "봉헌 및 찬송", detail: "104장", who: "다 같이" },
+        { part: "광고", detail: "", who: "인도자" },
+        { part: "폐회송", detail: "54장", who: "다 함께" },
+        { part: "축도", detail: "", who: "이재용 목사", stand: true }
+      ]
+    },
+
+    services: [
+      {
+        name: "주일 오후 예배",
+        title: "크리스마스 칸타타 연습",
+        scripture: "베드로전서 2:9",
+        prayer: "오옥희 집사"
+      },
+      {
+        name: "수요 예배",
+        title: "시험앞에서도 당당한 믿음이 되라!",
+        scripture: "야고보서 1:1-8",
+        prayer: "강판순 권사"
+      }
+    ]
+  },
+  {
     date: "2026-12-06",
     dateLabel: "2026. 12. 06",
     motto: "야곱의 축복을 받는 해",
