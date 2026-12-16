@@ -39,7 +39,7 @@
   var grid = document.getElementById("galleryGrid");
   if (!grid) return;
   var tabsEl = document.getElementById("galleryTabs");
-  var BUCKET = "gallery", lastMsg = "", isAdmin = false, all = [], view = [], filter = "all", box, lbImg, lbCap, lbDel, current = 0;
+  var BUCKET = "gallery", lastMsg = "", isAdmin = false, canUpload = false, all = [], view = [], filter = "all", box, lbImg, lbCap, lbDel, current = 0;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -59,6 +59,7 @@
       var pr = await sbMyProfile();
       if (!(pr && pr.approved && !pr.suspended)) { lock("가입 승인이 끝난 성도만 사진방을 볼 수 있습니다. 승인되면 열립니다.", false); return; }
       try { isAdmin = await sbIsAdmin(); } catch (e) { isAdmin = false; }
+      try { var cu = await window.SB.rpc("can_upload_gallery"); canUpload = isAdmin || (!cu.error && cu.data === true); } catch (e) { canUpload = isAdmin; }
       if (tabsEl) tabsEl.hidden = false;
       buildLightbox(); bindTabs();
       await load();
@@ -135,19 +136,19 @@
   }
   function renderAdmin() {
     var host = document.getElementById("galleryAdmin");
-    if (!isAdmin) { if (host) host.remove(); return; }
+    if (!canUpload) { if (host) host.remove(); return; }
     if (!host) {
       host = document.createElement("details"); host.id = "galleryAdmin"; host.className = "gallery-admin";
       grid.parentNode.insertBefore(host, grid);
     }
     var legacy = all.filter(function (p) { return p.legacy; }).length;
     var wasOpen = host.open;
-    host.innerHTML = "<summary>📤 사진 올리기 (관리자)</summary>" +
+    host.innerHTML = "<summary>📤 사진 올리기" + (isAdmin ? " (관리자)" : "") + "</summary>" +
       '<div class="ga-body"><label>사진 고르기 (여러 장 가능)<input type="file" id="gaFiles" accept="image/*" multiple></label>' +
       '<label>설명 (여러 장이면 모두 같은 설명)<input type="text" id="gaCap" maxlength="80" placeholder="예) 2026 추수감사주일"></label>' +
       '<label>사진방<select id="gaGrp"><option value="">전체에만 보이기</option><option value="youth">청년부 사진방</option><option value="adult">장년 사진방</option></select></label>' +
       '<button type="button" class="btn btn-primary" id="gaGo">올리기</button>' +
-      (legacy ? '<button type="button" class="btn btn-outline" id="gaMove">기존 사진 ' + legacy + "장 비공개 저장소로 옮기기</button>" : "") +
+      (legacy && isAdmin ? '<button type="button" class="btn btn-outline" id="gaMove">기존 사진 ' + legacy + "장 비공개 저장소로 옮기기</button>" : "") +
       '<p class="ga-msg" id="gaMsg" role="status"></p></div>';
     host.open = wasOpen;
     var msg = document.getElementById("gaMsg");
